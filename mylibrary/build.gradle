@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.cazmear.ar_lib'
+    compileSdk 31
+
+    defaultConfig {
+        minSdk 24
+        targetSdk 31
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'com.github.lixiao-nb666:ble_event:1.0.38'
+    implementation 'com.github.lixiao-nb666:ble_lib:1.0.77'
+    implementation 'com.github.lixiao-nb666:hud_data_lib:1.0.44'
+    implementation 'com.github.lixiao-nb666:hud_event_lib:1.0.101'
+    implementation 'com.github.lixiao-nb666:hud_manager_lib:1.0.53'
+}
